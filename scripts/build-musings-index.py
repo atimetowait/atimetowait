@@ -29,6 +29,7 @@ SECTIONS = [
     {"name": "musings", "href": "/musings/", "description": "the writing, newest first"},
     {"name": "blog", "href": "/blog/", "description": "plainer writing, in another theme"},
     {"name": "gon' shopping", "href": "/gonshopping/", "description": "a story, all at once"},
+    {"name": "itsstillloveafterall", "href": "/itsstillloveafterall/", "description": "open letters, shouted into the chasm"},
     {"name": "sightseeing", "href": "/sightseeing/", "description": "photographs, mostly from before"},
     {"name": "listen", "href": "/listen/", "description": "music, under whichever name"},
     {"name": "bookkeeping", "href": "/bookkeeping/", "description": "a running ledger of small things"},

@@ -38,6 +38,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
           python3 scripts/build-blog.py
+      # it's still love after all, the same way: built here from the sealed
+      # demo/letters/*.md (and gitignored locally), so a letter publishes by
+      # committing its markdown. The build refuses a letter with an unsealed
+      # -word- in it, which fails the deploy rather than publishing it.
+      - name: Build the letters
+        run: python3 scripts/build-letters.py
       # arg/ is a shelved experiment (the /0x/ Svelte app), kept local and out of
       # git. Should it ever be committed, this keeps it off the site regardless.
       - name: Keep the shelved arg/ off the site

@@ -21,6 +21,12 @@ node_modules/
 .env.*
 integrations/discord-blog/.workers.dev
 
+# it's still love after all: the section is built in CI from demo/letters/, and
+# the drafts -- the letters before their -words- are redacted -- never leave
+# this machine. Only the sealed demo/letters/*.md are committed.
+itsstillloveafterall/
+demo/letters/drafts/
+
 # arg/ is a shelved experiment (the /0x/ Svelte app), kept local only for now;
 # 0x/ is its local build. Neither is published.
 arg/

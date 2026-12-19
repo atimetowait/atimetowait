@@ -14,7 +14,8 @@ HTML_PAGES=index.html \
 	listen/index.html \
 	archive/index.html \
 	blog/index.html \
-	gonshopping/index.html
+	gonshopping/index.html \
+	itsstillloveafterall/index.html
 
 JOURNAL_ENTRIES=$(filter-out demo/musings/_%.md,$(wildcard demo/musings/*.md))
 JOURNAL_HTML=$(patsubst demo/musings/%.md,musings/%/index.html,$(JOURNAL_ENTRIES))
@@ -63,7 +64,7 @@ clean:
 	rm -f demo/header-art.generated.html demo/header-art.m.generated.html
 	rm -f demo/art/*.generated.html
 	rm -f sightseeing/index.html
-	rm -rf musings bookkeeping listen archive blog gonshopping
+	rm -rf musings bookkeeping listen archive blog gonshopping itsstillloveafterall
 
 # One script produces the musings index, the archive page and the terminal's
 # manifest; they share the same front-matter parse.
@@ -136,6 +137,22 @@ demo/art/%.m.generated.html: demo/art/%.txt scripts/build-header-art.py
 blog/index.html: $(wildcard demo/blog/*.md) demo/blog-template.html scripts/build-blog.py
 	python3 scripts/build-blog.py
 
+# it's still love after all: the letters labyrinth. One script builds the whole
+# section from demo/letters/*.md -- see its docstring for the letter format.
+# Like the blog it is built in CI (and gitignored), so committing a sealed
+# letter is enough to publish it.
+#
+# `make seal` turns demo/letters/drafts/*.md (gitignored, never committed) into
+# demo/letters/*.md with every -word- redacted for good. Not part of `all`:
+# sealing is a deliberate step, and the build refuses an unsealed letter.
+LETTER_SOURCES=$(wildcard demo/letters/*.md) demo/letters/_hubs.json
+
+itsstillloveafterall/index.html: $(LETTER_SOURCES) demo/template.html scripts/build-letters.py scripts/letters_redact.py $(ART_HTML)
+	python3 scripts/build-letters.py
+
+seal:
+	python3 scripts/seal-letters.py
+
 musings/index.html: demo/musings.generated.md demo/template.html Makefile $(ART_HTML)
 	mkdir -p musings
 	$(PANDOC) $(call art_flag,musings) -Vbodyclass=musings-index -i demo/musings.generated.md -o $@
@@ -194,4 +211,4 @@ watch:
 	printf '%s\n' demo/index.md demo/bookkeeping.md demo/sightseeing.md demo/listen.md demo/template.html demo/musings.generated.md demo/archive.generated.md demo/header-art.txt demo/art/*.txt Makefile scripts/build-musings-index.py scripts/build-header-art.py | entr -n make
 	find demo/musings -name '*.md' -print 2>/dev/null | entr -n make
 
-.PHONY: all clean serve watch fonts arg
+.PHONY: all clean serve watch fonts arg seal

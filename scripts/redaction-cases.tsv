@@ -1,0 +1,21 @@
+# input<TAB>expected -- the `-word-` redaction rule (scripts/letters_redact.py).
+# Shared by the Python seal and the letters Worker, so they agree. Lines
+# starting with # are comments; \t inside a field is not supported.
+# Never use a real letter's words here: this file is committed and public.
+the lamp by the -window- hums	the lamp by the ██████ hums
+she said -'perhaps'- and left	she said █████████ and left
+and -a- kettle sang	and █ kettle sang
+for -it- and nothing else	for ██ and nothing else
+was it the -harbour-?	was it the ███████?
+-rain- again tonight	████ again tonight
+well -it was fine- ok	well ███████████ ok
+(-you-)	(███)
+pre-war -post-war- era	pre-war ████████ era
+self-aware and x-ray	self-aware and x-ray
+a - b - c	a - b - c
+word -- word	word -- word
+- list item	- list item
+-5 to -3 degrees	-5 to -3 degrees
+2026-11-23 03:14	2026-11-23 03:14
+keep \-this\- literal	keep \-this\- literal
+---	---

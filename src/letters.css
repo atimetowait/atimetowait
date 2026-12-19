@@ -1,0 +1,598 @@
+/**
+ * IT'S STILL LOVE AFTER ALL
+ *
+ * The letters labyrinth at /itsstillloveafterall/ (scripts/build-letters.py),
+ * dressed as a wiki nobody tends any more. Two colours and one exception:
+ * black and white -- no greys -- with header rows and buttons inverted, and a
+ * link you've already followed turning red. The bones are deliberately uneven:
+ * a fixed-width page, Verdana chrome, Georgia headings left unstyled, boxy
+ * 90s tables, spacing that was never tidied (the odd pixel values below are
+ * on purpose -- don't round them to the grid). The letters themselves stay
+ * monospace and readable; everything around them has rough edges.
+ *
+ * Its own light/dark switch, dark first: data-letters-theme on <html>, set
+ * before first paint from localStorage "atimetowait:letters-theme" (see the
+ * inline script build-letters.py puts in the head) and flipped by the
+ * "lights" button (src/letters.js). Light simply swaps black and white.
+ * Separate from the rest of the site's theme on purpose.
+ * html:root[data-mood="chasm"] (0,2,1) outranks index.css's own light/dark
+ * rules (0,2,0), whichever the reader chose there.
+ **/
+
+html:root[data-mood="chasm"] {
+  --bg: #000;
+  --fg: #fff;
+  --red: #ff2a2a;        /* visited links, and nothing else */
+
+  color-scheme: dark;
+}
+
+html:root[data-mood="chasm"][data-letters-theme="light"] {
+  --bg: #fff;
+  --fg: #000;
+  --red: #d00000;
+
+  color-scheme: light;
+}
+
+/* Every role the rules below use, resolved to one of the two colours. The
+   names stay so the rules read by purpose (and so a role can be split off
+   again later); hierarchy comes from type size and weight, never from grey. */
+html:root[data-mood="chasm"] {
+  --panel: var(--bg);
+  --panel2: var(--bg);
+  --stripe: var(--bg);
+  --box: var(--bg);
+  --deep: var(--bg);
+  --head: var(--fg);     /* inverted: header rows, buttons */
+  --on-head: var(--bg);
+  --text: var(--fg);
+  --text-hi: var(--fg);
+  --title: var(--fg);
+  --link: var(--fg);
+  --visited: var(--red);
+  --hover: var(--fg);
+  --rule: var(--fg);
+  --dim: var(--fg);
+  --faint: var(--fg);
+  --bevel: var(--fg);
+
+  --chrome: Verdana, Tahoma, "DejaVu Sans", Geneva, sans-serif;
+  --serif: Georgia, "Times New Roman", "DejaVu Serif", serif;
+
+  --text-color: var(--fg);
+  --text-color-alt: var(--fg);
+  --background-color: var(--bg);
+  --background-color-alt: var(--bg);
+  --accent-l: var(--fg);
+  --accent-d: var(--fg);
+  --accent: var(--fg);
+  --bg-tint: var(--bg);
+
+  background: var(--bg);
+}
+
+/* A fixed page width from another decade -- wider than the site's column. */
+body.letters-page {
+  max-width: 1084px;
+  width: 100%;
+  color: var(--text);
+}
+
+.letters-page a:link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.letters-page a:visited { color: var(--visited); text-decoration-thickness: 1px; }
+.letters-page a:hover,
+.letters-page a:focus-visible { color: var(--hover); text-decoration-thickness: 2px; }
+
+.letters-page .quiet { color: var(--dim); }
+
+/* --- the wiki frame ---------------------------------------------------- */
+
+.wiki {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  margin-top: 13px;
+  padding: 0 9px 0 6px;
+}
+
+.wiki-main {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--chrome);
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 3px 5px 0 2px;
+}
+
+.wiki-side {
+  order: -1;
+  flex: none;
+  width: 197px;
+  font-family: var(--chrome);
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 27px;
+}
+
+/* the lights: a plain text switch, the way an old wiki would have bolted
+   one on. Hidden until letters.js wires it up. */
+.letters-page button.lights {
+  display: block;
+  height: auto;
+  margin: 0 0 9px 1px;
+  padding: 1px 7px 2px;
+  font-family: var(--chrome);
+  font-size: 12px;
+  font-weight: normal;
+  text-transform: none;
+  color: var(--on-head);
+  background: var(--head);
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.letters-page button.lights[hidden] { display: none; }
+.letters-page button.lights:hover { color: var(--bg); background: var(--fg); text-decoration: underline; }
+.letters-page button.lights:active { color: var(--fg); background: var(--bg); transform: none; }
+
+/* An image that stopped loading years ago. */
+.broken-img {
+  display: block;
+  border: 1px dashed var(--fg);
+  padding: 4px 5px 4px 25px;
+  margin-bottom: 13px;
+  color: var(--dim);
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.broken-img::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--dim);
+  background:
+    linear-gradient(45deg, transparent 45%, var(--dim) 45%, var(--dim) 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--dim) 45%, var(--dim) 55%, transparent 55%);
+}
+
+.side-block {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: 6px 9px 8px;
+  margin-bottom: 11px;
+}
+
+/* never quite the same width: added at different times by different hands */
+.side-block + .side-block { width: 187px; margin-left: 4px; }
+.side-block + .side-block + .side-block { width: auto; margin-left: 0; margin-bottom: 17px; padding-bottom: 11px; }
+
+.side-home {
+  font-size: 12px;
+  color: var(--dim);
+  margin: 2px 0 0 2px;
+}
+
+.side-heading {
+  font-weight: bold;
+  font-size: 12px;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 5px;
+  padding-bottom: 1px;
+}
+
+.letters-page .side-block ul {
+  list-style: square;
+  margin: 0;
+  padding-left: 17px;
+}
+
+.letters-page .side-block li { margin: 0; padding: 0; line-height: 1.55; }
+.letters-page .side-block li::marker { color: var(--faint); }
+.letters-page .side-block li + li { margin-top: 0; }
+.letters-page .side-block li::before { content: none; }
+
+/* --- headings: left nearly as the browser draws them ------------------- */
+
+.letters-page h1,
+.letters-page h2 {
+  text-transform: none;
+  font-family: var(--serif);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.masthead { margin: 7px 0 12px; }
+
+.masthead h1 {
+  font-size: 31px;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.letters-page .masthead h1 a:link,
+.letters-page .masthead h1 a:visited {
+  color: var(--title);
+  text-decoration: none;
+}
+
+.masthead-sub {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 3px;
+}
+
+.letters-page h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--title);
+  border-bottom: 1px solid var(--rule);
+  margin: 27px 0 9px;
+  padding-bottom: 2px;
+}
+
+.crumbs {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 0 0 15px;
+}
+
+.ways {
+  font-size: 13px;
+  margin: 21px 0 6px;
+}
+
+/* --- notices ----------------------------------------------------------- */
+
+.deprecated {
+  border: 1px dashed var(--bevel);
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 11px 9px;
+  margin: 14px 0 5px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.deprecated b { color: var(--text-hi); }
+
+.stub {
+  font-style: italic;
+  color: var(--dim);
+  border-left: 3px solid var(--rule);
+  padding: 2px 0 2px 10px;
+  margin: 10px 0 17px;
+}
+
+/* --- redaction: a run of U+2588, wrapped by the build ------------------ */
+
+.letters-page .x {
+  font-family: var(--font-family);
+  color: var(--text);
+  user-select: none;
+  -webkit-user-select: none;
+  letter-spacing: 0;
+}
+
+/* --- tables: bevelled, cramped, never quite the same twice ------------- */
+
+.letters-page table.board {
+  border: 3px double var(--fg);
+  border-collapse: separate;
+  border-spacing: 2px;
+  background: var(--deep);
+  width: 97%;
+  font-size: 13px;
+}
+
+.letters-page table.board th,
+.letters-page table.board td {
+  border: 1px solid var(--rule);
+  padding: 4px 7px 3px;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.letters-page table.board thead th {
+  background: var(--head);
+  color: var(--on-head);
+  font-weight: bold;
+  font-size: 12px;
+  text-align: left;
+}
+
+.letters-page table.board tbody tr:nth-child(even) > td { background: var(--stripe); }
+
+.letters-page table.board td:first-child { white-space: nowrap; }
+
+.letters-page td.num,
+.letters-page th.num {
+  width: 0%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* each table a little different, as if made on different days */
+.letters-page table.hubs { width: 100%; }
+.letters-page table.hubs td { padding: 5px 8px 5px; }
+.letters-page #recent + div table.board { width: 94%; border-spacing: 1px; }
+.letters-page .register-table { width: 88%; margin-left: 11px; }
+
+.board-wrap { overflow-x: auto; }
+
+/* --- a letter: the one thing kept legible ------------------------------ */
+
+.letter { margin: 12px 0 0; }
+
+.letters-page table.docket {
+  width: auto;
+  min-width: 70%;
+  border: 1px solid var(--rule);
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.letters-page table.docket th,
+.letters-page table.docket td {
+  border: 1px solid var(--rule);
+  padding: 4px 11px 4px 7px;
+  line-height: 1.45;
+}
+
+.letters-page table.docket th {
+  width: 0%;
+  white-space: nowrap;
+  color: var(--dim);
+  font-weight: normal;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--panel2);
+}
+
+.letters-page table.docket td { color: var(--text-hi); padding-right: 27px; }
+
+.letter-body {
+  font-family: var(--font-family);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--box);
+  border: 1px solid var(--rule);
+  padding: 19px 23px 21px 20px;
+  margin: 0 9px 0 0;
+  overflow-wrap: break-word;
+}
+
+.letter-body p + p { margin-top: 1.1em; }
+
+.letter-body,
+.letter-body p,
+.session-screen {
+  hyphens: manual;
+}
+
+.letter-note {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--dim);
+  margin: 5px 0 11px 3px;
+}
+
+.letter-signoff {
+  font-family: var(--font-family);
+  font-size: 15px;
+  color: var(--dim);
+  text-align: right;
+  margin: 10px 17px 0 0;
+}
+
+.walk { font-size: 13px; color: var(--dim); margin: 16px 0 4px; }
+.see-also { font-size: 13px; color: var(--dim); margin: 4px 0 12px; }
+
+/* A link to a letter nobody has written: there, but not quite. */
+.letters-page a.unwritten:link,
+.letters-page a.unwritten:visited {
+  color: var(--dim);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+
+.letters-page a.unwritten:hover { color: var(--hover); }
+
+/* --- folds: + show / - hide, bare text, no box ------------------------- */
+
+.letters-page details:not(.toc-dropdown) {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 5px 0 10px;
+}
+
+.letters-page details:not(.toc-dropdown) > summary {
+  display: inline;
+  list-style: none;
+  cursor: pointer;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+.letters-page details:not(.toc-dropdown) > summary:hover { color: var(--hover); }
+
+.letters-page details:not(.toc-dropdown) > summary::marker,
+.letters-page details:not(.toc-dropdown) > summary::-webkit-details-marker {
+  content: "";
+  display: none;
+}
+
+.letters-page details:not(.toc-dropdown)[open] > summary { margin-bottom: 0; }
+
+.fold-hide,
+details[open] > summary .fold-show { display: none; }
+details[open] > summary .fold-hide { display: inline; }
+
+.letters-page details.fold[open] > :not(summary) {
+  margin-top: 6px;
+  border-left: 1px dotted var(--bevel);
+  padding-left: 10px;
+}
+
+.register-note { font-size: 13px; color: var(--dim); margin-bottom: 7px; }
+.register-hub { margin: 13px 0 0; font-weight: bold; font-size: 13px; color: var(--text-hi); }
+
+/* --- the remote session (SCP-5789) ------------------------------------- */
+
+.letters-page details.session { margin-top: 17px; }
+
+.session-screen {
+  font-family: var(--font-family);
+  font-size: 14.5px;
+  margin: 7px 0 0;
+  padding: 11px 13px;
+  background: var(--deep);
+  border: 3px double var(--fg);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--text-hi);
+  line-height: 1.55;
+  max-height: 62dvh;
+  overflow-y: auto;
+}
+
+.session-screen .x { color: var(--text-hi); }
+
+.session-screen.is-typing::after {
+  content: "█";
+  color: var(--text-hi);
+  animation: session-caret 1s steps(1) infinite;
+}
+
+@keyframes session-caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .session-screen.is-typing::after { animation: none; }
+}
+
+/* --- writing a letter: an old form, fixed sizes, a little stubborn ----- */
+
+.missing h2 { color: var(--title); }
+.missing p { margin: 7px 0; }
+
+.letters-page details.compose { margin-top: 14px; }
+.letters-page details.compose > summary { font-size: 14px; }
+
+.compose-form { overflow-x: auto; }
+
+.compose-form fieldset {
+  border: 1px solid var(--rule);
+  padding: 10px 12px 13px;
+  margin: 8px 0 0;
+}
+
+.compose-form fieldset[disabled] { border-style: dashed; cursor: not-allowed; }
+
+.compose-form label {
+  display: block;
+  width: auto;
+  font-family: var(--chrome);
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--dim);
+  margin: 0 0 9px;
+  line-height: 1.6;
+}
+
+.compose-form label:nth-of-type(odd) { margin-bottom: 11px; }
+
+.letters-page .compose-form input,
+.letters-page .compose-form select,
+.letters-page .compose-form textarea {
+  display: block;
+  width: auto;
+  height: auto;
+  font-family: var(--font-family);
+  font-size: 14px;
+  background: var(--deep);
+  color: var(--text-hi);
+  border: 1px solid var(--fg);
+  padding: 3px 4px;
+  margin-top: 3px;
+  line-height: 1.4;
+  border-radius: 0;
+}
+
+.letters-page .compose-form textarea { resize: both; max-width: none; }
+
+.letters-page .compose-form button {
+  height: auto;
+  font-family: var(--chrome);
+  font-size: 13px;
+  text-transform: none;
+  font-weight: normal;
+  background: var(--head);
+  color: var(--on-head);
+  border: 2px solid var(--fg);
+  padding: 3px 11px;
+  border-radius: 0;
+}
+
+.letters-page .compose-form button:active {
+  color: var(--fg);
+  background: var(--bg);
+  transform: none;
+}
+
+.form-help { font-size: 12px; color: var(--dim); margin: 2px 0 9px; }
+
+/* --- page tools: the footer of a wiki nobody edits --------------------- */
+
+.page-tools {
+  margin: 35px 0 0;
+  padding: 5px 7px;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.page-info {
+  font-size: 12px;
+  color: var(--faint);
+  margin: 4px 0 36px 7px;
+}
+
+.letters-page hr:after { border-top: 1px solid var(--rule); }
+
+/* --- phones: the sidebar falls below, the way old wikis broke ---------- */
+
+@media (max-width: 700px) {
+  .wiki { flex-direction: column; gap: 0; padding: 0; }
+  .wiki-side { order: 0; width: auto; margin-top: 5px; }
+  .wiki-side .side-block { display: inline-block; vertical-align: top; width: 47%; margin-right: 2%; }
+  .wiki-main { padding: 0; font-size: 13px; }
+
+  .letters-page table.docket,
+  .letters-page table.docket tbody { display: block; min-width: 0; }
+  .letters-page table.docket tr { display: grid; grid-template-columns: max-content 1fr; }
+  .letters-page table.docket th,
+  .letters-page table.docket td { display: block; border-width: 0 0 1px; }
+  .letters-page table.docket th:empty,
+  .letters-page table.docket td:empty { display: none; }
+
+  .letter-body { margin-right: 0; padding: 15px 13px 17px; font-size: 15px; }
+}
